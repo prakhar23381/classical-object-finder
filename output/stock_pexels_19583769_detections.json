@@ -1,0 +1,102 @@
+{
+  "image": "/Users/PrakharSaxena/Documents/Code/Guardex AI/task2/images/stock_pexels_19583769.jpg",
+  "counts": {
+    "green": 2,
+    "yellow": 3,
+    "red": 2
+  },
+  "ms": 1191.7,
+  "detections": [
+    {
+      "label": "green",
+      "score": 0.783,
+      "box": [
+        464,
+        415,
+        638,
+        555
+      ],
+      "area_vs_example": 0.98,
+      "solidity": 0.94,
+      "index": 1
+    },
+    {
+      "label": "green",
+      "score": 0.852,
+      "box": [
+        923,
+        105,
+        586,
+        565
+      ],
+      "area_vs_example": 0.94,
+      "solidity": 0.94,
+      "index": 2
+    },
+    {
+      "label": "yellow",
+      "score": 0.768,
+      "box": [
+        110,
+        832,
+        534,
+        541
+      ],
+      "area_vs_example": 0.98,
+      "solidity": 0.99,
+      "index": 1
+    },
+    {
+      "label": "yellow",
+      "score": 0.767,
+      "box": [
+        855,
+        799,
+        539,
+        555
+      ],
+      "area_vs_example": 1.03,
+      "solidity": 0.97,
+      "index": 3
+    },
+    {
+      "label": "yellow",
+      "score": 0.645,
+      "box": [
+        466,
+        1198,
+        562,
+        541
+      ],
+      "area_vs_example": 1.03,
+      "solidity": 0.98,
+      "index": 2
+    },
+    {
+      "label": "red",
+      "score": 0.552,
+      "box": [
+        1245,
+        1202,
+        356,
+        546
+      ],
+      "area_vs_example": 0.52,
+      "solidity": 0.92,
+      "index": 2
+    },
+    {
+      "label": "red",
+      "score": 0.827,
+      "box": [
+        797,
+        1657,
+        520,
+        558
+      ],
+      "area_vs_example": 0.83,
+      "solidity": 0.97,
+      "index": 1
+    }
+  ]
+}

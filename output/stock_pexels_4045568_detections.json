@@ -1,0 +1,140 @@
+{
+  "image": "/Users/PrakharSaxena/Documents/Code/Guardex AI/task2/images/stock_pexels_4045568.jpg",
+  "counts": {
+    "brown": 5,
+    "white": 5
+  },
+  "ms": 2029.5,
+  "detections": [
+    {
+      "label": "brown",
+      "score": 0.755,
+      "box": [
+        0,
+        0,
+        744,
+        450
+      ],
+      "area_vs_example": 2.15,
+      "solidity": 0.96,
+      "index": 1
+    },
+    {
+      "label": "brown",
+      "score": 0.688,
+      "box": [
+        1042,
+        0,
+        425,
+        275
+      ],
+      "area_vs_example": 0.68,
+      "solidity": 0.95,
+      "index": 5
+    },
+    {
+      "label": "brown",
+      "score": 0.637,
+      "box": [
+        997,
+        264,
+        439,
+        498
+      ],
+      "area_vs_example": 1.25,
+      "solidity": 0.96,
+      "index": 4
+    },
+    {
+      "label": "brown",
+      "score": 0.711,
+      "box": [
+        208,
+        516,
+        478,
+        528
+      ],
+      "area_vs_example": 1.18,
+      "solidity": 0.98,
+      "index": 2
+    },
+    {
+      "label": "brown",
+      "score": 0.601,
+      "box": [
+        827,
+        802,
+        667,
+        266
+      ],
+      "area_vs_example": 0.84,
+      "solidity": 0.83,
+      "index": 3
+    },
+    {
+      "label": "white",
+      "score": 0.552,
+      "box": [
+        672,
+        0,
+        386,
+        364
+      ],
+      "area_vs_example": 0.75,
+      "solidity": 0.98,
+      "index": 3
+    },
+    {
+      "label": "white",
+      "score": 0.771,
+      "box": [
+        659,
+        361,
+        394,
+        495
+      ],
+      "area_vs_example": 0.98,
+      "solidity": 0.97,
+      "index": 2
+    },
+    {
+      "label": "white",
+      "score": 0.69,
+      "box": [
+        1352,
+        147,
+        248,
+        439
+      ],
+      "area_vs_example": 0.57,
+      "solidity": 0.99,
+      "index": 5
+    },
+    {
+      "label": "white",
+      "score": 0.71,
+      "box": [
+        1266,
+        586,
+        334,
+        384
+      ],
+      "area_vs_example": 0.62,
+      "solidity": 0.98,
+      "index": 4
+    },
+    {
+      "label": "white",
+      "score": 0.727,
+      "box": [
+        0,
+        420,
+        342,
+        347
+      ],
+      "area_vs_example": 0.67,
+      "solidity": 0.99,
+      "index": 1
+    }
+  ]
+}

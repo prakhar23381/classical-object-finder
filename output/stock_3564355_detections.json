@@ -1,0 +1,140 @@
+{
+  "image": "/Users/PrakharSaxena/Documents/Code/Guardex AI/task2/images/stock_3564355.jpg",
+  "counts": {
+    "orange": 3,
+    "green_grape": 7
+  },
+  "ms": 1577.5,
+  "detections": [
+    {
+      "label": "orange",
+      "score": 0.654,
+      "box": [
+        1166,
+        292,
+        114,
+        181
+      ],
+      "area_vs_example": 0.2,
+      "solidity": 0.94,
+      "index": 3
+    },
+    {
+      "label": "orange",
+      "score": 0.871,
+      "box": [
+        378,
+        616,
+        273,
+        209
+      ],
+      "area_vs_example": 0.49,
+      "solidity": 0.94,
+      "index": 1
+    },
+    {
+      "label": "orange",
+      "score": 0.648,
+      "box": [
+        1164,
+        644,
+        116,
+        311
+      ],
+      "area_vs_example": 0.33,
+      "solidity": 0.84,
+      "index": 2
+    },
+    {
+      "label": "green_grape",
+      "score": 0.703,
+      "box": [
+        739,
+        664,
+        184,
+        127
+      ],
+      "area_vs_example": 1.74,
+      "solidity": 0.92,
+      "index": 4
+    },
+    {
+      "label": "green_grape",
+      "score": 0.421,
+      "box": [
+        709,
+        588,
+        95,
+        112
+      ],
+      "area_vs_example": 0.59,
+      "solidity": 0.79,
+      "index": 3
+    },
+    {
+      "label": "green_grape",
+      "score": 0.573,
+      "box": [
+        656,
+        625,
+        72,
+        86
+      ],
+      "area_vs_example": 0.4,
+      "solidity": 0.9,
+      "index": 2
+    },
+    {
+      "label": "green_grape",
+      "score": 0.616,
+      "box": [
+        608,
+        570,
+        73,
+        92
+      ],
+      "area_vs_example": 0.41,
+      "solidity": 0.86,
+      "index": 1
+    },
+    {
+      "label": "green_grape",
+      "score": 0.595,
+      "box": [
+        1027,
+        588,
+        172,
+        139
+      ],
+      "area_vs_example": 1.82,
+      "solidity": 0.95,
+      "index": 7
+    },
+    {
+      "label": "green_grape",
+      "score": 0.603,
+      "box": [
+        962,
+        647,
+        130,
+        138
+      ],
+      "area_vs_example": 1.15,
+      "solidity": 0.87,
+      "index": 6
+    },
+    {
+      "label": "green_grape",
+      "score": 0.414,
+      "box": [
+        934,
+        958,
+        92,
+        95
+      ],
+      "area_vs_example": 0.51,
+      "solidity": 0.79,
+      "index": 5
+    }
+  ]
+}

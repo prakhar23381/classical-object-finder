@@ -32,10 +32,16 @@ counted by hand; "false" are detections that are not that product.
 | fruit bowl, red tray (`stock_wikimedia_fruit49740`) | apple, mandarin | apples 4 / 8, mandarins 7 / 8 | 0 | bananas (same yellow as the apples) rejected by shape; the apples' red blush matches the red tray, so apples are only partly segmented |
 | apples on dark grey (`stock_pexels_19583769`) | green, yellow, red apple | 2 / 3, 3 / 5, 2 / 2 | 0 | misses are apples cut by the image edge or merged with a touching apple of another colour |
 | eggs on yellow (`stock_pexels_4045568`, `--min-s 0`) | brown, white egg | 5 / ~10, 5 / ~7 | 0 | white has no hue, so saturation carries it; outlines spill into the yellow-orange background, which shares the brown eggs' hue, and one brown region covers two eggs |
-| shaded oranges and grapes on wood (`stock_3564355`) | orange, green grape | 1-2 / 3, ~7 / ~20 | 1 orange (board edge) | the hard case: the sunlit wood is a better colour match than the shaded oranges |
+| lemons and limes, packed in boxes (`stock_wikimedia_29180496`) | lime, lemon | ~2 / ~14, ~4 / ~14 | 0 wrong product | colour maps are near perfect, but densely packed fruit is under-split: some regions cover 2-4 fruit |
+| fruit in a red colander (`stock_pexels_5945877`) | orange, green apple | 2 / 4, 1-2 / 5 | 1 (a star fruit as orange) | the yellow star fruit is closer in colour to the orange than anything else; one apple region also covers part of the star fruit |
+| shaded oranges and grapes on wood (`stock_3564355`) | orange, green grape | 1-2 / 3, ~9 / ~20 | 1 orange (board edge) | the hard case: the sunlit wood is a better colour match than the shaded oranges |
 
 Speed: 1.2-2.4 s per image at 1024 px on an Apple M1 CPU in pure Python (the per-region
 histogram step dominates; nothing is GPU or network based).
+
+Splitting parameters are a precision/recall trade-off: `--peak-sep 0.6 --peak-depth 0.35` finds
+more of the packed lemons, limes and colander fruit, but also adds false detections (5 "oranges"
+in a photo with 4), so the defaults stay strict.
 
 What this shows: colour back-projection with one example is precise (almost no false matches)
 but its recall depends on how different the product's colour is from the background and from the
@@ -56,8 +62,10 @@ rare elsewhere gets a high weight. The result is a per-pixel "looks like product
 at a scale set by the example's size.
 
 **3. Form candidate regions.** Each pixel goes to the product whose map is strongest, if that is
-above a threshold. Morphological opening and closing (sized from the example) and hole filling
-turn the pixels into blobs, so a specular highlight does not punch a hole in a fruit.
+above a threshold. Dark pixels (the shadowed gaps between packed objects) are kept out, because
+they are often the only thing separating neighbours. Morphological opening, a light closing and
+filling of *small* holes (a specular highlight, not the gap between packed objects) turn the
+pixels into blobs.
 
 **4. Separate touching objects.** A blob of several touching objects is split with a distance
 transform. Peaks at least 0.45 example radii deep and 0.8 radii apart are object centres, and

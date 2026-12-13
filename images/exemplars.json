@@ -2,5 +2,7 @@
   "stock_wikimedia_fruit49740.jpg": {"boxes": {"apple": [495, 600, 400, 395], "mandarin": [1070, 300, 375, 290]}, "args": []},
   "stock_pexels_19583769.jpg": {"boxes": {"green": [918, 112, 555, 571], "yellow": [867, 796, 525, 551], "red": [704, 1663, 602, 571]}, "args": []},
   "stock_pexels_4045568.jpg": {"boxes": {"brown": [300, 0, 385, 440], "white": [662, 393, 392, 483]}, "args": ["--min-s", "0"]},
+  "stock_wikimedia_29180496.jpg": {"boxes": {"lime": [261, 324, 343, 357], "lemon": [1385, 406, 475, 494]}, "args": []},
+  "stock_pexels_5945877.jpg": {"boxes": {"orange": [980, 737, 322, 325], "green_apple": [702, 1497, 298, 301]}, "args": []},
   "stock_3564355.jpg": {"boxes": {"orange": [380, 620, 340, 265], "green_grape": [800, 680, 120, 95]}, "args": []}
 }

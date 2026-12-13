@@ -1,0 +1,114 @@
+{
+  "image": "/Users/PrakharSaxena/Documents/Code/Guardex AI/task2/images/stock_wikimedia_29180496.jpg",
+  "counts": {
+    "lime": 3,
+    "lemon": 5
+  },
+  "ms": 2301.1,
+  "detections": [
+    {
+      "label": "lime",
+      "score": 0.782,
+      "box": [
+        0,
+        234,
+        720,
+        491
+      ],
+      "area_vs_example": 1.84,
+      "solidity": 0.9,
+      "index": 1
+    },
+    {
+      "label": "lime",
+      "score": 0.805,
+      "box": [
+        0,
+        180,
+        281,
+        352
+      ],
+      "area_vs_example": 0.63,
+      "solidity": 0.96,
+      "index": 2
+    },
+    {
+      "label": "lime",
+      "score": 0.512,
+      "box": [
+        366,
+        583,
+        334,
+        437
+      ],
+      "area_vs_example": 1.09,
+      "solidity": 0.94,
+      "index": 3
+    },
+    {
+      "label": "lemon",
+      "score": 0.855,
+      "box": [
+        1331,
+        0,
+        437,
+        420
+      ],
+      "area_vs_example": 0.54,
+      "solidity": 0.85,
+      "index": 5
+    },
+    {
+      "label": "lemon",
+      "score": 0.817,
+      "box": [
+        938,
+        28,
+        416,
+        291
+      ],
+      "area_vs_example": 0.44,
+      "solidity": 0.91,
+      "index": 3
+    },
+    {
+      "label": "lemon",
+      "score": 0.497,
+      "box": [
+        911,
+        330,
+        358,
+        403
+      ],
+      "area_vs_example": 0.62,
+      "solidity": 0.95,
+      "index": 2
+    },
+    {
+      "label": "lemon",
+      "score": 0.819,
+      "box": [
+        1316,
+        411,
+        510,
+        609
+      ],
+      "area_vs_example": 1.04,
+      "solidity": 0.84,
+      "index": 4
+    },
+    {
+      "label": "lemon",
+      "score": 0.562,
+      "box": [
+        819,
+        851,
+        519,
+        531
+      ],
+      "area_vs_example": 0.87,
+      "solidity": 0.75,
+      "index": 1
+    }
+  ]
+}

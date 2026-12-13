@@ -1,79 +1,92 @@
 {
   "image": "/Users/PrakharSaxena/Documents/Code/Guardex AI/task2/images/stock_pexels_4045568.jpg",
   "counts": {
-    "brown": 5,
+    "brown": 6,
     "white": 5
   },
-  "ms": 2029.5,
+  "ms": 2324.8,
   "detections": [
     {
       "label": "brown",
-      "score": 0.755,
+      "score": 0.758,
       "box": [
+        102,
         0,
-        0,
-        744,
-        450
+        642,
+        441
       ],
-      "area_vs_example": 2.15,
-      "solidity": 0.96,
-      "index": 1
+      "area_vs_example": 1.4,
+      "solidity": 0.98,
+      "index": 2
     },
     {
       "label": "brown",
-      "score": 0.688,
+      "score": 0.694,
       "box": [
         1042,
         0,
-        425,
-        275
+        403,
+        270
       ],
-      "area_vs_example": 0.68,
-      "solidity": 0.95,
-      "index": 5
+      "area_vs_example": 0.66,
+      "solidity": 0.96,
+      "index": 6
     },
     {
       "label": "brown",
       "score": 0.637,
       "box": [
         997,
-        264,
+        262,
         439,
-        498
+        500
       ],
-      "area_vs_example": 1.25,
+      "area_vs_example": 1.26,
       "solidity": 0.96,
-      "index": 4
+      "index": 5
     },
     {
       "label": "brown",
-      "score": 0.711,
+      "score": 0.734,
       "box": [
-        208,
+        266,
         516,
-        478,
-        528
+        420,
+        500
       ],
-      "area_vs_example": 1.18,
-      "solidity": 0.98,
-      "index": 2
-    },
-    {
-      "label": "brown",
-      "score": 0.601,
-      "box": [
-        827,
-        802,
-        667,
-        266
-      ],
-      "area_vs_example": 0.84,
-      "solidity": 0.83,
+      "area_vs_example": 1.02,
+      "solidity": 0.99,
       "index": 3
     },
     {
+      "label": "brown",
+      "score": 0.526,
+      "box": [
+        0,
+        711,
+        478,
+        356
+      ],
+      "area_vs_example": 0.88,
+      "solidity": 0.91,
+      "index": 1
+    },
+    {
+      "label": "brown",
+      "score": 0.616,
+      "box": [
+        827,
+        802,
+        408,
+        266
+      ],
+      "area_vs_example": 0.67,
+      "solidity": 0.95,
+      "index": 4
+    },
+    {
       "label": "white",
-      "score": 0.552,
+      "score": 0.553,
       "box": [
         672,
         0,
@@ -81,20 +94,20 @@
         364
       ],
       "area_vs_example": 0.75,
-      "solidity": 0.98,
+      "solidity": 0.99,
       "index": 3
     },
     {
       "label": "white",
-      "score": 0.771,
+      "score": 0.783,
       "box": [
         659,
         361,
         394,
         495
       ],
-      "area_vs_example": 0.98,
-      "solidity": 0.97,
+      "area_vs_example": 0.96,
+      "solidity": 0.96,
       "index": 2
     },
     {
@@ -104,24 +117,11 @@
         1352,
         147,
         248,
-        439
+        444
       ],
       "area_vs_example": 0.57,
       "solidity": 0.99,
       "index": 5
-    },
-    {
-      "label": "white",
-      "score": 0.71,
-      "box": [
-        1266,
-        586,
-        334,
-        384
-      ],
-      "area_vs_example": 0.62,
-      "solidity": 0.98,
-      "index": 4
     },
     {
       "label": "white",
@@ -135,6 +135,19 @@
       "area_vs_example": 0.67,
       "solidity": 0.99,
       "index": 1
+    },
+    {
+      "label": "white",
+      "score": 0.742,
+      "box": [
+        1266,
+        633,
+        334,
+        338
+      ],
+      "area_vs_example": 0.59,
+      "solidity": 1.0,
+      "index": 4
     }
   ]
 }

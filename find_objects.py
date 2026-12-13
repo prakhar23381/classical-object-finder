@@ -69,24 +69,35 @@ def make_exemplar(name, box, hsv, valid) -> Exemplar:
     return Exemplar(name, box, hs_hist(hsv, m), float(np.sqrt(area / np.pi)), float(area))
 
 
-def ratio_backproject(hsv, ex_hist, img_hist, valid) -> np.ndarray:
+def ratio_backproject(hsv, ex_hist, img_hist, valid, power=1.0) -> np.ndarray:
     """P(product | colour) up to scale: example histogram / image histogram, clipped to 1."""
     ratio = np.minimum(ex_hist / np.maximum(img_hist, 1e-9), 1.0)
     ratio = ratio / max(float(ratio.max()), 1e-9)
+    plain = ex_hist / max(float(ex_hist.max()), 1e-9)  # plain back-projection, no background suppression
+    ratio = power * ratio + (1.0 - power) * plain
     h = (hsv[..., 0].astype(np.int32) * H_BINS) // 180
     s = (hsv[..., 1].astype(np.int32) * S_BINS) // 256
     p = ratio[np.clip(h, 0, H_BINS - 1), np.clip(s, 0, S_BINS - 1)].astype(np.float32)
     return p * (valid > 0)
 
 
-def fill_holes(mask: np.ndarray) -> np.ndarray:
-    """Fill holes (e.g. a specular highlight inside a fruit). The flood starts from a zero border
-    added around the mask, so a blob touching the image corner cannot swallow the whole image."""
+def fill_holes(mask: np.ndarray, max_area: float | None = None) -> np.ndarray:
+    """Fill holes (e.g. a specular highlight inside a fruit), optionally only those smaller than
+    max_area, so that the enclosed gaps between densely packed objects stay open."""
+    holes = cv2.bitwise_not(mask)
+    n, lab, stats, _ = cv2.connectedComponentsWithStats(holes, connectivity=4)
+    out = mask.copy()
     h, w = mask.shape
-    flood = cv2.copyMakeBorder(mask, 1, 1, 1, 1, cv2.BORDER_CONSTANT, value=0)
-    pad = np.zeros((h + 4, w + 4), np.uint8)
-    cv2.floodFill(flood, pad, (0, 0), 255)
-    return mask | cv2.bitwise_not(flood[1:-1, 1:-1])
+    for i in range(1, n):
+        x, y, bw, bh, area = stats[i]
+        if x == 0 or y == 0 or x + bw >= w or y + bh >= h:  # touches the border: background, not a hole
+            continue
+        if max_area is None or area <= max_area:
+            out[lab == i] = 255
+    return out
+
+
+PEAK_SEP, PEAK_DEPTH = 0.8, 0.45  # set from --peak-sep / --peak-depth
 
 
 def split_touching(region: np.ndarray, radius: float, bgr: np.ndarray) -> list[np.ndarray]:
@@ -96,13 +107,13 @@ def split_touching(region: np.ndarray, radius: float, bgr: np.ndarray) -> list[n
     touching discs this boundary is the line through the two contact points."""
     dist = cv2.distanceTransform(region, cv2.DIST_L2, 5)
     k = 2 * max(1, int(radius * 0.3)) + 1
-    cand = (dist == cv2.dilate(dist, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))) & (dist >= 0.45 * radius)
+    cand = (dist == cv2.dilate(dist, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))) & (dist >= PEAK_DEPTH * radius)
     ys, xs = np.nonzero(cand)
     order = np.argsort(-dist[ys, xs])
     seeds: list[tuple[int, int, float]] = []
     for i in order:
         y, x, d = ys[i], xs[i], float(dist[ys[i], xs[i]])
-        if all((x - sx) ** 2 + (y - sy) ** 2 > (0.8 * radius) ** 2 for sx, sy, _ in seeds):
+        if all((x - sx) ** 2 + (y - sy) ** 2 > (PEAK_SEP * radius) ** 2 for sx, sy, _ in seeds):
             seeds.append((x, y, d))
     if len(seeds) <= 1:
         return [region]
@@ -126,9 +137,10 @@ def detect(bgr, exemplars, args):
     img_hist = hs_hist(hsv, valid)
     maps = []
     for ex in exemplars:
-        p = ratio_backproject(hsv, ex.hist, img_hist, valid)
-        k = max(3, int(ex.radius * 0.35) | 1)
+        p = ratio_backproject(hsv, ex.hist, img_hist, valid, args.ratio_power)
+        k = max(3, int(ex.radius * args.smooth) | 1)
         maps.append(cv2.GaussianBlur(p, (k, k), 0))
+    dark = hsv[..., 2] < args.min_v
     gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
     edges = cv2.dilate(cv2.Canny(cv2.GaussianBlur(gray, (5, 5), 0), 60, 150), np.ones((3, 3), np.uint8))
     stack = np.stack(maps)
@@ -136,12 +148,17 @@ def detect(bgr, exemplars, args):
     best = stack.max(0)
     dets = []
     for ci, ex in enumerate(exemplars):
-        mask = ((winner == ci) & (best >= args.thr)).astype(np.uint8) * 255
+        # dark pixels (shadows in the gaps between packed objects) are kept out: they are often the
+        # only thing separating neighbours, and smoothing would otherwise paint over them
+        mask = ((winner == ci) & (best >= args.thr) & ~dark).astype(np.uint8) * 255
+        if args.edge_cut:  # strong edges (the shaded rim between two touching objects) also separate
+            mask[edges > 0] = 0
         r = max(3, int(ex.radius * 0.15))
         se = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
+        rc = max(1, int(ex.radius * args.close))
         mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, se)
-        mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, se)
-        mask = fill_holes(mask)
+        mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * rc + 1, 2 * rc + 1)))
+        mask = fill_holes(mask, max_area=args.max_hole * ex.area)  # highlights, not gaps between objects
         n, lab, stats, _ = cv2.connectedComponentsWithStats(mask)
         for i in range(1, n):
             if stats[i, cv2.CC_STAT_AREA] < args.min_size * ex.area:
@@ -283,8 +300,18 @@ def main():
                     help="max (long axis / short axis) of a region, relative to the example box's")
     ap.add_argument("--min-v", type=int, default=40)
     ap.add_argument("--min-s", type=int, default=50)
+    ap.add_argument("--ratio-power", type=float, default=1.0,
+                    help="how strongly colours common in the whole image are suppressed (0 = not at all, 1 = Swain & Ballard)")
+    ap.add_argument("--peak-sep", type=float, default=0.8, help="min distance between object centres, in example radii")
+    ap.add_argument("--peak-depth", type=float, default=0.45, help="min depth of an object centre, in example radii")
+    ap.add_argument("--edge-cut", type=int, default=0, help="1 = also cut the colour mask along strong image edges")
+    ap.add_argument("--close", type=float, default=0.06, help="closing radius, in example radii")
+    ap.add_argument("--max-hole", type=float, default=0.1, help="largest hole filled, relative to the example area")
+    ap.add_argument("--smooth", type=float, default=0.35, help="smoothing of the colour maps, in example radii")
     ap.add_argument("--explain", action="store_true", help="print why each candidate region was kept or rejected")
     args = ap.parse_args()
+    global PEAK_SEP, PEAK_DEPTH
+    PEAK_SEP, PEAK_DEPTH = args.peak_sep, args.peak_depth
 
     orig = cv2.imread(args.image)
     if orig is None:

@@ -4,7 +4,7 @@
     "orange": 3,
     "green_grape": 8
   },
-  "ms": 1528.6,
+  "ms": 1406.9,
   "detections": [
     {
       "label": "green_grape",

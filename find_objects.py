@@ -205,7 +205,7 @@ def circle_search(bgr, hsv, valid, dark, maps, exemplars, dets, args):
     for ci, ex in enumerate(exemplars):
         r = ex.radius
         circles = cv2.HoughCircles(gray, cv2.HOUGH_GRADIENT, dp=1.5, minDist=args.circle_sep * r, param1=100,
-                                   param2=args.hough_acc, minRadius=int(0.7 * r), maxRadius=int(1.3 * r))
+                                   param2=args.hough_acc, minRadius=int((1 - args.circle_range) * r), maxRadius=int((1 + args.circle_range) * r))
         if circles is None:
             continue
         for cx, cy, rc in circles[0]:
@@ -370,6 +370,7 @@ def main():
     ap.add_argument("--hough-acc", type=float, default=30, help="Hough accumulator threshold (lower = more circles)")
     ap.add_argument("--circle-override", type=float, default=0.3,
                     help="a colour region is replaced by circles that cover this fraction of it")
+    ap.add_argument("--circle-range", type=float, default=0.3, help="circle radius range, +- this fraction of the example's")
     ap.add_argument("--circle-sep", type=float, default=1.4, help="min distance between circle centres, in example radii")
     ap.add_argument("--circle-margin", type=float, default=0.25,
                     help="a circle's colour must beat the next product's by this Bhattacharyya margin")

@@ -22,6 +22,19 @@ Outputs, in `output/`:
 
 ## Results
 
+### Synthetic scenes with exact ground truth
+
+`python -m pytest -q test_find_objects.py` draws three scenes with a known answer (shaded, noisy
+discs of two colours on a table) and checks every detection against it:
+
+| scene | instances | found | false | what it checks |
+|---|---|---|---|---|
+| spaced and touching apples and oranges, plus a blue disc of the same size | 10 | 10 | 0 | touching pairs and a chain are split; a decoy of another colour is ignored |
+| apples and lemons, plus a yellow ellipse ("banana") of the lemons' colour | 8 | 8 | 0 | shape check rejects a decoy of the right colour |
+| two 3 x 3 packed grids of limes and lemons | 18 | 18 | 0 | densely packed objects are separated |
+
+### Real photos
+
 No fruit was at hand on the day, so the test images are free stock photos (sources and licences
 in `images/SOURCES.md`). Each run uses **one example box per product** (`images/exemplars.json`;
 re-run all with `python run_examples.py`). Counts are instances found / instances in the photo,

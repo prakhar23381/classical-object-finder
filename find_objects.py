@@ -204,7 +204,7 @@ def circle_search(bgr, hsv, valid, dark, maps, exemplars, dets, args):
     found = []
     for ci, ex in enumerate(exemplars):
         r = ex.radius
-        circles = cv2.HoughCircles(gray, cv2.HOUGH_GRADIENT, dp=1.5, minDist=1.4 * r, param1=100,
+        circles = cv2.HoughCircles(gray, cv2.HOUGH_GRADIENT, dp=1.5, minDist=args.circle_sep * r, param1=100,
                                    param2=args.hough_acc, minRadius=int(0.7 * r), maxRadius=int(1.3 * r))
         if circles is None:
             continue
@@ -215,11 +215,17 @@ def circle_search(bgr, hsv, valid, dark, maps, exemplars, dets, args):
             if area == 0 or cv2.countNonZero(disc & taken) > 0.2 * area:
                 continue
             if float(maps[ci][disc > 0].mean()) < args.circle_min_map:
+                if args.explain:
+                    print(f"  circle reject {ex.name} at ({cx:.0f},{cy:.0f},r{rc:.0f}): map {float(maps[ci][disc > 0].mean()):.2f}")
                 continue
             hist = hs_hist(hsv, disc & valid & (~dark).astype(np.uint8) * 255)
             dists = [cv2.compareHist(hist.astype(np.float32), e.hist.astype(np.float32), cv2.HISTCMP_BHATTACHARYYA)
                      for e in exemplars]
-            if int(np.argmin(dists)) != ci or dists[ci] > args.max_dist - 0.1:
+            others = [d for j, d in enumerate(dists) if j != ci]
+            margin = (min(others) - dists[ci]) if others else 1.0  # how clearly this product wins
+            if int(np.argmin(dists)) != ci or dists[ci] > args.max_dist or margin < args.circle_margin:
+                if args.explain:
+                    print(f"  circle reject {ex.name} at ({cx:.0f},{cy:.0f},r{rc:.0f}): colour {[round(d, 2) for d in dists]}")
                 continue
             full = np.zeros(gray.shape, np.uint8)
             cv2.circle(full, (int(cx), int(cy)), int(rc), 255, -1)
@@ -364,6 +370,9 @@ def main():
     ap.add_argument("--hough-acc", type=float, default=30, help="Hough accumulator threshold (lower = more circles)")
     ap.add_argument("--circle-override", type=float, default=0.3,
                     help="a colour region is replaced by circles that cover this fraction of it")
+    ap.add_argument("--circle-sep", type=float, default=1.4, help="min distance between circle centres, in example radii")
+    ap.add_argument("--circle-margin", type=float, default=0.25,
+                    help="a circle's colour must beat the next product's by this Bhattacharyya margin")
     ap.add_argument("--circle-min-map", type=float, default=0.3, help="min mean colour-map value inside a circle")
     ap.add_argument("--peak-sep", type=float, default=0.8, help="min distance between object centres, in example radii")
     ap.add_argument("--peak-depth", type=float, default=0.45, help="min depth of an object centre, in example radii")

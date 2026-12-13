@@ -5,7 +5,7 @@
     "yellow": 3,
     "red": 2
   },
-  "ms": 1303.6,
+  "ms": 1235.0,
   "detections": [
     {
       "label": "red",

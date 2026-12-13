@@ -4,21 +4,8 @@
     "orange": 4,
     "green_apple": 2
   },
-  "ms": 631.0,
+  "ms": 568.4,
   "detections": [
-    {
-      "label": "green_apple",
-      "score": 0.466,
-      "box": [
-        974,
-        1058,
-        431,
-        330
-      ],
-      "area_vs_example": 1.35,
-      "solidity": 0.91,
-      "index": 2
-    },
     {
       "label": "orange",
       "score": 0.968,
@@ -74,6 +61,20 @@
       "solidity": 1.0,
       "source": "circle",
       "index": 1
+    },
+    {
+      "label": "green_apple",
+      "score": 0.499,
+      "box": [
+        1066,
+        1066,
+        340,
+        340
+      ],
+      "area_vs_example": 1.27,
+      "solidity": 1.0,
+      "source": "circle",
+      "index": 2
     },
     {
       "label": "green_apple",

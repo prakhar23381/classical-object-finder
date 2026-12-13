@@ -4,7 +4,7 @@
     "orange": 3,
     "green_grape": 8
   },
-  "ms": 1528.3,
+  "ms": 1528.6,
   "detections": [
     {
       "label": "green_grape",
@@ -18,19 +18,6 @@
       "area_vs_example": 0.57,
       "solidity": 0.86,
       "index": 1
-    },
-    {
-      "label": "green_grape",
-      "score": 0.413,
-      "box": [
-        711,
-        588,
-        83,
-        100
-      ],
-      "area_vs_example": 0.5,
-      "solidity": 0.82,
-      "index": 4
     },
     {
       "label": "green_grape",
@@ -140,6 +127,20 @@
       "solidity": 1.0,
       "source": "circle",
       "index": 5
+    },
+    {
+      "label": "green_grape",
+      "score": 0.445,
+      "box": [
+        703,
+        584,
+        86,
+        86
+      ],
+      "area_vs_example": 0.64,
+      "solidity": 1.0,
+      "source": "circle",
+      "index": 4
     },
     {
       "label": "green_grape",

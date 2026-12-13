@@ -4,7 +4,7 @@
     "brown": 7,
     "white": 5
   },
-  "ms": 2875.5,
+  "ms": 2474.8,
   "detections": [
     {
       "label": "brown",
@@ -18,19 +18,6 @@
       "area_vs_example": 0.88,
       "solidity": 0.91,
       "index": 1
-    },
-    {
-      "label": "brown",
-      "score": 0.616,
-      "box": [
-        827,
-        802,
-        408,
-        266
-      ],
-      "area_vs_example": 0.67,
-      "solidity": 0.95,
-      "index": 5
     },
     {
       "label": "white",
@@ -72,6 +59,20 @@
       "solidity": 1.0,
       "source": "circle",
       "index": 6
+    },
+    {
+      "label": "brown",
+      "score": 0.423,
+      "box": [
+        930,
+        817,
+        295,
+        250
+      ],
+      "area_vs_example": 0.46,
+      "solidity": 1.0,
+      "source": "circle",
+      "index": 5
     },
     {
       "label": "brown",

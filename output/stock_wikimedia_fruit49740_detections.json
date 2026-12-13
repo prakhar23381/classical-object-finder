@@ -4,34 +4,8 @@
     "apple": 4,
     "mandarin": 7
   },
-  "ms": 1505.3,
+  "ms": 1591.4,
   "detections": [
-    {
-      "label": "apple",
-      "score": 0.415,
-      "box": [
-        711,
-        317,
-        369,
-        360
-      ],
-      "area_vs_example": 0.78,
-      "solidity": 0.95,
-      "index": 4
-    },
-    {
-      "label": "apple",
-      "score": 0.448,
-      "box": [
-        221,
-        319,
-        302,
-        309
-      ],
-      "area_vs_example": 0.51,
-      "solidity": 0.97,
-      "index": 2
-    },
     {
       "label": "apple",
       "score": 0.949,
@@ -45,6 +19,34 @@
       "solidity": 1.0,
       "source": "circle",
       "index": 3
+    },
+    {
+      "label": "apple",
+      "score": 0.407,
+      "box": [
+        662,
+        311,
+        411,
+        411
+      ],
+      "area_vs_example": 1.06,
+      "solidity": 1.0,
+      "source": "circle",
+      "index": 4
+    },
+    {
+      "label": "apple",
+      "score": 0.429,
+      "box": [
+        188,
+        313,
+        332,
+        332
+      ],
+      "area_vs_example": 0.69,
+      "solidity": 1.0,
+      "source": "circle",
+      "index": 2
     },
     {
       "label": "apple",

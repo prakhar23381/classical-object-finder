@@ -32,7 +32,7 @@ counted by hand; "false" are detections that are not that product.
 | fruit bowl, red tray (`stock_wikimedia_fruit49740`) | apple, mandarin | apples 4 / 8, mandarins 7 / 8 | 0 | bananas (same yellow as the apples) rejected by shape; the apples' red blush matches the red tray, so apples are only partly segmented |
 | apples on dark grey (`stock_pexels_19583769`) | green, yellow, red apple | 2 / 3, 3 / 5, 2 / 2 | 0 | misses are apples cut by the image edge or merged with a touching apple of another colour |
 | eggs on yellow (`stock_pexels_4045568`, `--min-s 0`) | brown, white egg | 7 / ~10, 5 / ~7 | 0 | white has no hue, so saturation carries it; outlines spill into the yellow-orange background, which shares the brown eggs' hue, and one brown region covers two eggs |
-| lemons and limes, packed in boxes (`stock_wikimedia_29180496`) | lime, lemon | ~3 / ~14, ~5 / ~14 | 0 wrong product | colour maps are near perfect, but densely packed fruit is under-split; circles fix some of it, the rest of the pile gets no circle |
+| lemons and limes, packed in boxes (`stock_wikimedia_29180496`) | lime, lemon | 7 / ~14, 7 / ~14 | 0 | colour alone merged the packed fruit (2-4 per region); circles with a colour-margin test separate them; the rest are hidden or cut by the frame |
 | fruit in a red colander (`stock_pexels_5945877`) | orange, green apple | 3 / 4, 1-2 / 5 | 1 (a star fruit as orange) | the yellow star fruit is closer in colour to the orange than anything else; one apple region also covers part of the star fruit |
 | shaded oranges and grapes on wood (`stock_3564355`) | orange, green grape | 1-2 / 3, ~8 / ~20 | 1 orange (board edge) | the hard case: the sunlit wood is a better colour match than the shaded oranges |
 
@@ -90,8 +90,9 @@ The score shown is 1 minus the histogram distance.
 
 **6. Shape cue for round products.** Colour alone merges packed fruit and misses fruit on a
 background of the same colour. So Hough circles with the example's radius (±30 %) also propose
-objects. A circle is kept if its disc is mostly that product's colour and its histogram passes
-the stricter colour test; a colour region mostly covered by accepted circles was a merge of them,
+objects. A circle is kept if its disc is mostly that product's colour and its histogram is closest to
+that product's example by a clear margin (at least 0.25 better than the next product), within the
+usual 0.6 limit; a colour region mostly covered by accepted circles was a merge of them,
 so the circles replace it. On the fruit bowl this turns ragged blobs into one clean circle per
 fruit, and in the colander it finds the orange that colour alone missed. `--circles 0` turns
 it off (for products that are not round).

@@ -31,10 +31,10 @@ counted by hand; "false" are detections that are not that product.
 |---|---|---|---|---|
 | fruit bowl, red tray (`stock_wikimedia_fruit49740`) | apple, mandarin | apples 4 / 8, mandarins 7 / 8 | 0 | bananas (same yellow as the apples) rejected by shape; the apples' red blush matches the red tray, so apples are only partly segmented |
 | apples on dark grey (`stock_pexels_19583769`) | green, yellow, red apple | 2 / 3, 3 / 5, 2 / 2 | 0 | misses are apples cut by the image edge or merged with a touching apple of another colour |
-| eggs on yellow (`stock_pexels_4045568`, `--min-s 0`) | brown, white egg | 5 / ~10, 5 / ~7 | 0 | white has no hue, so saturation carries it; outlines spill into the yellow-orange background, which shares the brown eggs' hue, and one brown region covers two eggs |
-| lemons and limes, packed in boxes (`stock_wikimedia_29180496`) | lime, lemon | ~2 / ~14, ~4 / ~14 | 0 wrong product | colour maps are near perfect, but densely packed fruit is under-split: some regions cover 2-4 fruit |
-| fruit in a red colander (`stock_pexels_5945877`) | orange, green apple | 2 / 4, 1-2 / 5 | 1 (a star fruit as orange) | the yellow star fruit is closer in colour to the orange than anything else; one apple region also covers part of the star fruit |
-| shaded oranges and grapes on wood (`stock_3564355`) | orange, green grape | 1-2 / 3, ~9 / ~20 | 1 orange (board edge) | the hard case: the sunlit wood is a better colour match than the shaded oranges |
+| eggs on yellow (`stock_pexels_4045568`, `--min-s 0`) | brown, white egg | 7 / ~10, 5 / ~7 | 0 | white has no hue, so saturation carries it; outlines spill into the yellow-orange background, which shares the brown eggs' hue, and one brown region covers two eggs |
+| lemons and limes, packed in boxes (`stock_wikimedia_29180496`) | lime, lemon | ~3 / ~14, ~5 / ~14 | 0 wrong product | colour maps are near perfect, but densely packed fruit is under-split; circles fix some of it, the rest of the pile gets no circle |
+| fruit in a red colander (`stock_pexels_5945877`) | orange, green apple | 3 / 4, 1-2 / 5 | 1 (a star fruit as orange) | the yellow star fruit is closer in colour to the orange than anything else; one apple region also covers part of the star fruit |
+| shaded oranges and grapes on wood (`stock_3564355`) | orange, green grape | 1-2 / 3, ~8 / ~20 | 1 orange (board edge) | the hard case: the sunlit wood is a better colour match than the shaded oranges |
 
 Speed: 1.2-2.4 s per image at 1024 px on an Apple M1 CPU in pure Python (the per-region
 histogram step dominates; nothing is GPU or network based).
@@ -88,6 +88,14 @@ candidate region, why it was kept or rejected.
 
 The score shown is 1 minus the histogram distance.
 
+**6. Shape cue for round products.** Colour alone merges packed fruit and misses fruit on a
+background of the same colour. So Hough circles with the example's radius (±30 %) also propose
+objects. A circle is kept if its disc is mostly that product's colour and its histogram passes
+the stricter colour test; a colour region mostly covered by accepted circles was a merge of them,
+so the circles replace it. On the fruit bowl this turns ragged blobs into one clean circle per
+fruit, and in the colander it finds the orange that colour alone missed. `--circles 0` turns
+it off (for products that are not round).
+
 ## Why this design
 
 * **One example instead of training:** the scenario has no labelled data and no time to train.
@@ -107,7 +115,7 @@ The score shown is 1 minus the histogram distance.
 * Products that share a colour with each other or with the background are the hard case. The
   stock test photo in `images/` (shaded oranges on sunlit orange wood) shows this failure: the wood
   is a better colour match than the shaded fruit. Next steps would be a texture descriptor
-  (local binary patterns or a gradient-orientation histogram), and a shape search (Hough circles
-  or template matching with the example's edges) for products that are not colourful.
+  (local binary patterns or a gradient-orientation histogram), and, for products that are not
+  round, template matching with the example's edges instead of Hough circles.
 * Strong coloured light shifts hue; a grey-world white balance before step 1 would help.
 * Heavily overlapping instances (one mostly hidden) may be merged or missed.

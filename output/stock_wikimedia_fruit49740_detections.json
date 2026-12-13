@@ -4,21 +4,8 @@
     "apple": 4,
     "mandarin": 7
   },
-  "ms": 1462.7,
+  "ms": 1505.3,
   "detections": [
-    {
-      "label": "apple",
-      "score": 0.785,
-      "box": [
-        512,
-        609,
-        422,
-        390
-      ],
-      "area_vs_example": 0.92,
-      "solidity": 0.93,
-      "index": 3
-    },
     {
       "label": "apple",
       "score": 0.415,
@@ -47,106 +34,128 @@
     },
     {
       "label": "apple",
-      "score": 0.608,
+      "score": 0.949,
       "box": [
-        146,
-        696,
-        268,
-        349
+        491,
+        589,
+        399,
+        399
       ],
-      "area_vs_example": 0.45,
-      "solidity": 0.86,
+      "area_vs_example": 1.0,
+      "solidity": 1.0,
+      "source": "circle",
+      "index": 3
+    },
+    {
+      "label": "apple",
+      "score": 0.56,
+      "box": [
+        66,
+        711,
+        332,
+        332
+      ],
+      "area_vs_example": 0.69,
+      "solidity": 1.0,
+      "source": "circle",
       "index": 1
     },
     {
       "label": "mandarin",
-      "score": 0.768,
+      "score": 0.766,
       "box": [
-        1485,
-        998,
-        405,
-        382
+        1431,
+        362,
+        369,
+        369
       ],
-      "area_vs_example": 1.41,
-      "solidity": 0.99,
-      "index": 6
-    },
-    {
-      "label": "mandarin",
-      "score": 0.753,
-      "box": [
-        1067,
-        161,
-        388,
-        465
-      ],
-      "area_vs_example": 1.38,
-      "solidity": 0.98,
-      "index": 3
-    },
-    {
-      "label": "mandarin",
-      "score": 0.781,
-      "box": [
-        1534,
-        622,
-        371,
-        386
-      ],
-      "area_vs_example": 1.27,
-      "solidity": 0.97,
-      "index": 7
-    },
-    {
-      "label": "mandarin",
-      "score": 0.816,
-      "box": [
-        1249,
-        21,
-        309,
-        351
-      ],
-      "area_vs_example": 0.81,
-      "solidity": 0.99,
-      "index": 4
-    },
-    {
-      "label": "mandarin",
-      "score": 0.752,
-      "box": [
-        1399,
-        368,
-        409,
-        311
-      ],
-      "area_vs_example": 1.05,
-      "solidity": 0.95,
+      "area_vs_example": 1.25,
+      "solidity": 1.0,
+      "source": "circle",
       "index": 5
     },
     {
       "label": "mandarin",
-      "score": 0.749,
+      "score": 0.844,
       "box": [
-        934,
-        79,
-        291,
-        311
+        1491,
+        986,
+        392,
+        392
       ],
-      "area_vs_example": 0.7,
-      "solidity": 0.99,
+      "area_vs_example": 1.4,
+      "solidity": 1.0,
+      "source": "circle",
+      "index": 6
+    },
+    {
+      "label": "mandarin",
+      "score": 0.926,
+      "box": [
+        1532,
+        654,
+        369,
+        369
+      ],
+      "area_vs_example": 1.25,
+      "solidity": 1.0,
+      "source": "circle",
+      "index": 7
+    },
+    {
+      "label": "mandarin",
+      "score": 0.783,
+      "box": [
+        1061,
+        291,
+        399,
+        399
+      ],
+      "area_vs_example": 1.46,
+      "solidity": 1.0,
+      "source": "circle",
+      "index": 3
+    },
+    {
+      "label": "mandarin",
+      "score": 0.879,
+      "box": [
+        1282,
+        99,
+        272,
+        272
+      ],
+      "area_vs_example": 0.67,
+      "solidity": 1.0,
+      "source": "circle",
+      "index": 4
+    },
+    {
+      "label": "mandarin",
+      "score": 0.83,
+      "box": [
+        956,
+        75,
+        268,
+        268
+      ],
+      "area_vs_example": 0.65,
+      "solidity": 1.0,
+      "source": "circle",
       "index": 2
     },
     {
       "label": "mandarin",
-      "score": 0.786,
+      "score": 0.718,
       "box": [
-        474,
-        144,
-        338,
-        319
+        463,
+        148,
+        347,
+        347
       ],
-      "area_vs_example": 0.85,
-      "solidity": 0.96,
+      "area_vs_example": 1.1,
+      "solidity": 1.0,
+      "source": "circle",
       "index": 1
     }
   ]

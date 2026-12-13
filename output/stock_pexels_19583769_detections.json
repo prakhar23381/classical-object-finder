@@ -5,73 +5,8 @@
     "yellow": 3,
     "red": 2
   },
-  "ms": 1237.3,
+  "ms": 1303.6,
   "detections": [
-    {
-      "label": "green",
-      "score": 0.786,
-      "box": [
-        473,
-        424,
-        614,
-        546
-      ],
-      "area_vs_example": 0.91,
-      "solidity": 0.93,
-      "index": 1
-    },
-    {
-      "label": "green",
-      "score": 0.853,
-      "box": [
-        935,
-        115,
-        539,
-        555
-      ],
-      "area_vs_example": 0.87,
-      "solidity": 0.96,
-      "index": 2
-    },
-    {
-      "label": "yellow",
-      "score": 0.774,
-      "box": [
-        120,
-        841,
-        516,
-        546
-      ],
-      "area_vs_example": 0.93,
-      "solidity": 0.97,
-      "index": 1
-    },
-    {
-      "label": "yellow",
-      "score": 0.79,
-      "box": [
-        862,
-        799,
-        532,
-        530
-      ],
-      "area_vs_example": 0.98,
-      "solidity": 0.98,
-      "index": 3
-    },
-    {
-      "label": "yellow",
-      "score": 0.648,
-      "box": [
-        476,
-        1207,
-        546,
-        525
-      ],
-      "area_vs_example": 0.99,
-      "solidity": 0.99,
-      "index": 2
-    },
     {
       "label": "red",
       "score": 0.558,
@@ -97,6 +32,76 @@
       "area_vs_example": 0.66,
       "solidity": 0.86,
       "index": 1
+    },
+    {
+      "label": "green",
+      "score": 0.986,
+      "box": [
+        909,
+        115,
+        560,
+        560
+      ],
+      "area_vs_example": 0.99,
+      "solidity": 1.0,
+      "source": "circle",
+      "index": 2
+    },
+    {
+      "label": "green",
+      "score": 0.691,
+      "box": [
+        443,
+        417,
+        560,
+        560
+      ],
+      "area_vs_example": 0.99,
+      "solidity": 1.0,
+      "source": "circle",
+      "index": 1
+    },
+    {
+      "label": "yellow",
+      "score": 0.711,
+      "box": [
+        115,
+        841,
+        513,
+        513
+      ],
+      "area_vs_example": 0.9,
+      "solidity": 1.0,
+      "source": "circle",
+      "index": 1
+    },
+    {
+      "label": "yellow",
+      "score": 0.701,
+      "box": [
+        471,
+        1188,
+        551,
+        551
+      ],
+      "area_vs_example": 1.04,
+      "solidity": 1.0,
+      "source": "circle",
+      "index": 2
+    },
+    {
+      "label": "yellow",
+      "score": 0.945,
+      "box": [
+        860,
+        795,
+        532,
+        532
+      ],
+      "area_vs_example": 0.97,
+      "solidity": 1.0,
+      "source": "circle",
+      "index": 3
     }
   ]
 }

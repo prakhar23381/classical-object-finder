@@ -1,37 +1,11 @@
 {
   "image": "/Users/PrakharSaxena/Documents/Code/Guardex AI/task2/images/stock_wikimedia_29180496.jpg",
   "counts": {
-    "lime": 3,
-    "lemon": 5
+    "lime": 4,
+    "lemon": 6
   },
-  "ms": 2301.1,
+  "ms": 2479.8,
   "detections": [
-    {
-      "label": "lime",
-      "score": 0.782,
-      "box": [
-        0,
-        234,
-        720,
-        491
-      ],
-      "area_vs_example": 1.84,
-      "solidity": 0.9,
-      "index": 1
-    },
-    {
-      "label": "lime",
-      "score": 0.805,
-      "box": [
-        0,
-        180,
-        281,
-        352
-      ],
-      "area_vs_example": 0.63,
-      "solidity": 0.96,
-      "index": 2
-    },
     {
       "label": "lime",
       "score": 0.512,
@@ -43,33 +17,7 @@
       ],
       "area_vs_example": 1.09,
       "solidity": 0.94,
-      "index": 3
-    },
-    {
-      "label": "lemon",
-      "score": 0.855,
-      "box": [
-        1331,
-        0,
-        437,
-        420
-      ],
-      "area_vs_example": 0.54,
-      "solidity": 0.85,
-      "index": 5
-    },
-    {
-      "label": "lemon",
-      "score": 0.817,
-      "box": [
-        938,
-        28,
-        416,
-        291
-      ],
-      "area_vs_example": 0.44,
-      "solidity": 0.91,
-      "index": 3
+      "index": 4
     },
     {
       "label": "lemon",
@@ -82,33 +30,119 @@
       ],
       "area_vs_example": 0.62,
       "solidity": 0.95,
+      "index": 3
+    },
+    {
+      "label": "lime",
+      "score": 0.853,
+      "box": [
+        259,
+        283,
+        414,
+        414
+      ],
+      "area_vs_example": 1.4,
+      "solidity": 1.0,
+      "source": "circle",
+      "index": 3
+    },
+    {
+      "label": "lime",
+      "score": 0.777,
+      "box": [
+        0,
+        178,
+        289,
+        354
+      ],
+      "area_vs_example": 0.89,
+      "solidity": 1.0,
+      "source": "circle",
+      "index": 1
+    },
+    {
+      "label": "lime",
+      "score": 0.574,
+      "box": [
+        163,
+        66,
+        283,
+        283
+      ],
+      "area_vs_example": 0.65,
+      "solidity": 1.0,
+      "source": "circle",
       "index": 2
     },
     {
       "label": "lemon",
-      "score": 0.819,
+      "score": 0.659,
       "box": [
-        1316,
-        411,
-        510,
-        609
+        834,
+        0,
+        493,
+        471
       ],
-      "area_vs_example": 1.04,
-      "solidity": 0.84,
+      "area_vs_example": 1.02,
+      "solidity": 1.0,
+      "source": "circle",
+      "index": 1
+    },
+    {
+      "label": "lemon",
+      "score": 0.654,
+      "box": [
+        1346,
+        801,
+        456,
+        456
+      ],
+      "area_vs_example": 0.88,
+      "solidity": 1.0,
+      "source": "circle",
+      "index": 5
+    },
+    {
+      "label": "lemon",
+      "score": 0.986,
+      "box": [
+        1367,
+        409,
+        486,
+        486
+      ],
+      "area_vs_example": 1.0,
+      "solidity": 1.0,
+      "source": "circle",
+      "index": 6
+    },
+    {
+      "label": "lemon",
+      "score": 0.848,
+      "box": [
+        1307,
+        0,
+        482,
+        326
+      ],
+      "area_vs_example": 0.71,
+      "solidity": 1.0,
+      "source": "circle",
       "index": 4
     },
     {
       "label": "lemon",
-      "score": 0.562,
+      "score": 0.572,
       "box": [
-        819,
-        851,
-        519,
-        531
+        836,
+        1200,
+        362,
+        182
       ],
-      "area_vs_example": 0.87,
-      "solidity": 0.75,
-      "index": 1
+      "area_vs_example": 0.28,
+      "solidity": 1.0,
+      "source": "circle",
+      "index": 2
     }
   ]
 }
